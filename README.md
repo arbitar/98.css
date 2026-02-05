@@ -49,6 +49,23 @@ Here is an example of [98.css being used with React](https://codesandbox.io/s/ob
 
 Refer to the [documentation page](https://jdan.github.io/98.css/) for specific instructions on this library's components.
 
+### Adjusting scale / font size
+
+98.css now derives spacing and borders from the root font size instead of fixed pixels. To scale the entire UI, override the `--scale` custom property or set your own `html { font-size: ...; }` value:
+
+```css
+:root {
+  --scale: 1.2; /* 20% larger */
+}
+
+/* or */
+html {
+  font-size: 14px;
+}
+```
+
+All controls, borders, and icons will grow proportionally without breaking alignment.
+
 ### Developing
 
 First, run `npm install`.

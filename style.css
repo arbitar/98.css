@@ -5,6 +5,13 @@
  */
 
 :root {
+  /* Typography scale */
+  --scale: 1.2;
+  /* 1rem tracks the app font size; --px is a rem-derived pixel so everything scales together */
+  --px: calc(1rem / 12);
+  --font-size-body: 1rem;
+  --font-size-ui: calc(var(--px) * 11);
+
   /* Color */
   --text-color: #222222;
   --surface: #c0c0c0;
@@ -19,20 +26,20 @@
   --link-blue: #0000ff;
 
   /* Spacing */
-  --element-spacing: 8px;
-  --grouped-button-spacing: 4px;
-  --grouped-element-spacing: 6px;
-  --radio-width: 12px;
-  --checkbox-width: 13px;
-  --radio-label-spacing: 6px;
-  --range-track-height: 4px;
-  --range-spacing: 10px;
+  --element-spacing: calc(var(--px) * 8);
+  --grouped-button-spacing: calc(var(--px) * 4);
+  --grouped-element-spacing: calc(var(--px) * 6);
+  --radio-width: calc(var(--px) * 12);
+  --checkbox-width: calc(var(--px) * 13);
+  --radio-label-spacing: calc(var(--px) * 6);
+  --range-track-height: calc(var(--px) * 4);
+  --range-spacing: calc(var(--px) * 10);
 
   /* Some detailed computations for radio buttons and checkboxes */
   --radio-total-width-precalc: var(--radio-width) + var(--radio-label-spacing);
   --radio-total-width: calc(var(--radio-total-width-precalc));
   --radio-left: calc(-1 * var(--radio-total-width-precalc));
-  --radio-dot-width: 4px;
+  --radio-dot-width: calc(var(--px) * 4);
   --radio-dot-top: calc(var(--radio-width) / 2 - var(--radio-dot-width) / 2);
   --radio-dot-left: calc(
     -1 * (var(--radio-total-width-precalc)) + var(--radio-width) / 2 - var(
@@ -44,42 +51,51 @@
     var(--radio-label-spacing);
   --checkbox-total-width: calc(var(--checkbox-total-width-precalc));
   --checkbox-left: calc(-1 * var(--checkbox-total-width-precalc));
-  --checkmark-width: 7px;
-  --checkmark-left: 3px;
+  --checkmark-width: calc(var(--px) * 7);
+  --checkmark-left: calc(var(--px) * 3);
 
   /* Borders */
-  --border-width: 1px;
-  --border-raised-outer: inset -1px -1px var(--window-frame),
-    inset 1px 1px var(--button-highlight);
-  --border-raised-inner: inset -2px -2px var(--button-shadow),
-    inset 2px 2px var(--button-face);
-  --border-sunken-outer: inset -1px -1px var(--button-highlight),
-    inset 1px 1px var(--window-frame);
-  --border-sunken-inner: inset -2px -2px var(--button-face),
-    inset 2px 2px var(--button-shadow);
-  --default-button-border-raised-outer: inset -2px -2px var(--window-frame), inset 1px 1px var(--window-frame);
-  --default-button-border-raised-inner: inset 2px 2px var(--button-highlight), inset -3px -3px var(--button-shadow), inset 3px 3px var(--button-face);
-  --default-button-border-sunken-outer: inset 2px 2px var(--window-frame), inset -1px -1px var(--window-frame);
-  --default-button-border-sunken-inner: inset -2px -2px var(--button-highlight), inset 3px 3px var(--button-shadow), inset -3px -3px var(--button-face);
+  --border-width: var(--px);
+  --border-raised-outer: inset calc(-1 * var(--px)) calc(-1 * var(--px)) var(--window-frame),
+    inset var(--px) var(--px) var(--button-highlight);
+  --border-raised-inner: inset calc(-2 * var(--px)) calc(-2 * var(--px)) var(--button-shadow),
+    inset calc(2 * var(--px)) calc(2 * var(--px)) var(--button-face);
+  --border-sunken-outer: inset calc(-1 * var(--px)) calc(-1 * var(--px)) var(--button-highlight),
+    inset var(--px) var(--px) var(--window-frame);
+  --border-sunken-inner: inset calc(-2 * var(--px)) calc(-2 * var(--px)) var(--button-face),
+    inset calc(2 * var(--px)) calc(2 * var(--px)) var(--button-shadow);
+  --default-button-border-raised-outer: inset calc(-2 * var(--px)) calc(-2 * var(--px)) var(--window-frame), inset var(--px) var(--px) var(--window-frame);
+  --default-button-border-raised-inner: inset calc(2 * var(--px)) calc(2 * var(--px)) var(--button-highlight), inset calc(-3 * var(--px)) calc(-3 * var(--px)) var(--button-shadow), inset calc(3 * var(--px)) calc(3 * var(--px)) var(--button-face);
+  --default-button-border-sunken-outer: inset calc(2 * var(--px)) calc(2 * var(--px)) var(--window-frame), inset calc(-1 * var(--px)) calc(-1 * var(--px)) var(--window-frame);
+  --default-button-border-sunken-inner: inset calc(-2 * var(--px)) calc(-2 * var(--px)) var(--button-highlight), inset calc(3 * var(--px)) calc(3 * var(--px)) var(--button-shadow), inset calc(-3 * var(--px)) calc(-3 * var(--px)) var(--button-face);
 
 
   /* Window borders flip button-face and button-highlight */
-  --border-window-outer: inset -1px -1px var(--window-frame),
-    inset 1px 1px var(--button-face);
-  --border-window-inner: inset -2px -2px var(--button-shadow),
-    inset 2px 2px var(--button-highlight);
+  --border-window-outer: inset calc(-1 * var(--px)) calc(-1 * var(--px)) var(--window-frame),
+    inset var(--px) var(--px) var(--button-face);
+  --border-window-inner: inset calc(-2 * var(--px)) calc(-2 * var(--px)) var(--button-shadow),
+    inset calc(2 * var(--px)) calc(2 * var(--px)) var(--button-highlight);
 
   /* Field borders (checkbox, input, etc) flip window-frame and button-shadow */
-  --border-field: inset -1px -1px var(--button-highlight),
-    inset 1px 1px var(--button-shadow), inset -2px -2px var(--button-face),
-    inset 2px 2px var(--window-frame);
-  --border-status-field: inset -1px -1px var(--button-face), inset 1px 1px var(--button-shadow);
+  --border-field: inset calc(-1 * var(--px)) calc(-1 * var(--px)) var(--button-highlight),
+    inset var(--px) var(--px) var(--button-shadow), inset calc(-2 * var(--px)) calc(-2 * var(--px)) var(--button-face),
+    inset calc(2 * var(--px)) calc(2 * var(--px)) var(--window-frame);
+  --border-status-field: inset calc(-1 * var(--px)) calc(-1 * var(--px)) var(--button-face), inset var(--px) var(--px) var(--button-shadow);
+
+  /* Icon sizing */
+  --icon-size-sm: calc(var(--px) * 10);
+  --icon-size-md: calc(var(--px) * 12);
+  --icon-size-lg: calc(var(--px) * 14);
 
   /* Tabs */
-  --border-tab: inset -1px 0 var(--window-frame),
-    inset 1px 1px var(--button-face),
-    inset -2px 0 var(--button-shadow),
-    inset 2px 2px var(--button-highlight)
+  --border-tab: inset calc(-1 * var(--px)) 0 var(--window-frame),
+    inset var(--px) var(--px) var(--button-face),
+    inset calc(-2 * var(--px)) 0 var(--button-shadow),
+    inset calc(2 * var(--px)) calc(2 * var(--px)) var(--button-highlight)
+}
+
+html {
+  font-size: calc(0.75em * var(--scale));
 }
 
 @font-face {
@@ -100,7 +116,7 @@
 
 body {
   font-family: Arial;
-  font-size: 12px;
+  font-size: var(--font-size-body);
   color: var(--text-color);
 }
 
@@ -116,9 +132,9 @@ ul.tree-view,
 .window,
 .title-bar,
 li[role=tab] {
-  font-family: "Pixelated MS Sans Serif", Arial;
-  -webkit-font-smoothing: none;
-  font-size: 11px;
+  font-family: Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-ui);
 }
 
 h1 {
@@ -139,7 +155,7 @@ h4 {
 
 u {
   text-decoration: none;
-  border-bottom: 0.5px solid #222222;
+  border-bottom: calc(var(--px) * 0.5) solid #222222;
 }
 
 button,
@@ -153,9 +169,9 @@ input[type="reset"] {
   box-shadow: var(--border-raised-outer), var(--border-raised-inner);
   border-radius: 0;
 
-  min-width: 75px;
-  min-height: 23px;
-  padding: 0 12px;
+  min-width: calc(var(--px) * 75);
+  min-height: calc(var(--px) * 23);
+  padding: 0 calc(var(--px) * 12);
 }
 
 button.default,
@@ -165,8 +181,8 @@ input[type="reset"].default {
 }
 
 .vertical-bar {
-  width: 4px;
-  height: 20px;
+  width: calc(var(--px) * 4);
+  height: calc(var(--px) * 20);
   background: #c0c0c0;
   box-shadow: var(--border-raised-outer), var(--border-raised-inner);
 }
@@ -175,7 +191,7 @@ button:not(:disabled):active,
 input[type="submit"]:not(:disabled):active,
 input[type="reset"]:not(:disabled):active {
   box-shadow: var(--border-sunken-outer), var(--border-sunken-inner);
-  text-shadow: 1px 1px var(--text-color);
+  text-shadow: var(--px) var(--px) var(--text-color);
 }
 
 button.default:not(:disabled):active,
@@ -195,8 +211,8 @@ input[type="reset"].default:not(:disabled):active {
 button:focus,
 input[type="submit"]:focus,
 input[type="reset"]:focus {
-  outline: 1px dotted #000000;
-  outline-offset: -4px;
+  outline: var(--px) dotted #000000;
+  outline-offset: calc(var(--px) * -4);
 }
 
 button::-moz-focus-inner,
@@ -216,13 +232,13 @@ button:disabled,
 input[type="submit"]:disabled,
 input[type="reset"]:disabled,
 :disabled + label {
-  text-shadow: 1px 1px 0 var(--button-highlight);
+  text-shadow: var(--px) var(--px) 0 var(--button-highlight);
 }
 
 .window {
   box-shadow: var(--border-window-outer), var(--border-window-inner);
   background: var(--surface);
-  padding: 3px;
+  padding: calc(var(--px) * 3);
 }
 
 .title-bar {
@@ -231,7 +247,7 @@ input[type="reset"]:disabled,
     var(--dialog-blue),
     var(--dialog-blue-light)
   );
-  padding: 3px 2px 3px 3px;
+  padding: calc(var(--px) * 3) calc(var(--px) * 2) calc(var(--px) * 3) calc(var(--px) * 3);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -249,7 +265,7 @@ input[type="reset"]:disabled,
   font-weight: bold;
   color: white;
   letter-spacing: 0;
-  margin-right: 24px;
+  margin-right: calc(var(--px) * 24);
 }
 
 .title-bar-controls {
@@ -259,8 +275,8 @@ input[type="reset"]:disabled,
 .title-bar-controls button {
   padding: 0;
   display: block;
-  min-width: 16px;
-  min-height: 14px;
+  min-width: calc(var(--px) * 16);
+  min-height: calc(var(--px) * 14);
 }
 
 .title-bar-controls button:active {
@@ -275,55 +291,61 @@ input[type="reset"]:disabled,
 .title-bar-controls button[aria-label].minimize {
   background-image: svg-load("./icon/minimize.svg");
   background-repeat: no-repeat;
-  background-position: bottom 3px left 4px;
+  background-size: calc(var(--px) * 9) calc(var(--px) * 2);
+  background-position: center calc(100% - 0.2em);
 }
 
 .title-bar-controls button[aria-label="Maximize"],
 .title-bar-controls button[aria-label].maximize {
   background-image: svg-load("./icon/maximize.svg");
   background-repeat: no-repeat;
-  background-position: top 2px left 3px;
+  background-size: calc(var(--px) * 10) calc(var(--px) * 9);
+  background-position: center;
 }
 
 .title-bar-controls button[aria-label="Maximize"]:disabled,
 .title-bar-controls button[aria-label].maximize:disabled {
   background-image: svg-load("./icon/maximize-disabled.svg");
   background-repeat: no-repeat;
-  background-position: top 2px left 3px;
+  background-size: calc(var(--px) * 10) calc(var(--px) * 9);
+  background-position: center;
 }
 
 .title-bar-controls button[aria-label="Restore"],
 .title-bar-controls button[aria-label].restore {
   background-image: svg-load("./icon/restore.svg");
   background-repeat: no-repeat;
-  background-position: top 2px left 3px;
+  background-size: calc(var(--px) * 10) calc(var(--px) * 9);
+  background-position: center;
 }
 
 .title-bar-controls button[aria-label="Help"],
 .title-bar-controls button[aria-label].help {
   background-image: svg-load("./icon/help.svg");
   background-repeat: no-repeat;
-  background-position: top 2px left 5px;
+  background-size: calc(var(--px) * 9) calc(var(--px) * 9);
+  background-position: center;
 }
 
 .title-bar-controls button[aria-label="Close"],
 .title-bar-controls button[aria-label].close {
-  margin-left: 2px;
+  margin-left: calc(var(--px) * 2);
   background-image: svg-load("./icon/close.svg");
   background-repeat: no-repeat;
-  background-position: top 3px left 4px;
+  background-size: calc(var(--px) * 9) calc(var(--px) * 9);
+  background-position: center;
 }
 
 .status-bar {
-  margin: 0px 1px;
+  margin: 0 calc(var(--px));
   display: flex;
-  gap: 1px;
+  gap: var(--px);
 }
 
 .status-bar-field {
   box-shadow: var(--border-status-field);
   flex-grow: 1;
-  padding: 2px 3px;
+  padding: calc(var(--px) * 2) calc(var(--px) * 3);
   margin: 0;
 }
 
@@ -384,7 +406,7 @@ input[type="checkbox"] {
 
 input[type="radio"] + label,
 input[type="checkbox"] + label {
-  line-height: 13px;
+  line-height: calc(var(--px) * 13);
 }
 
 input[type="radio"] + label {
@@ -402,10 +424,14 @@ input[type="radio"] + label::before {
   height: var(--radio-width);
   margin-right: var(--radio-label-spacing);
   background: svg-load("./icon/radio-border.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 input[type="radio"]:active + label::before {
   background: svg-load("./icon/radio-border-disabled.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 input[type="radio"]:checked + label::after {
@@ -417,19 +443,25 @@ input[type="radio"]:checked + label::after {
   left: var(--radio-dot-left);
   position: absolute;
   background: svg-load("./icon/radio-dot.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 input[type="radio"]:focus + label,
 input[type="checkbox"]:focus + label {
-  outline: 1px dotted #000000;
+  outline: var(--px) dotted #000000;
 }
 
 input[type="radio"][disabled] + label::before {
   background: svg-load("./icon/radio-border-disabled.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 input[type="radio"][disabled]:checked + label::after {
   background: svg-load("./icon/radio-dot-disabled.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 input[type="checkbox"] + label {
@@ -447,6 +479,8 @@ input[type="checkbox"] + label::before {
   background: var(--button-highlight);
   box-shadow: var(--border-field);
   margin-right: var(--radio-label-spacing);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 input[type="checkbox"]:active + label::before {
@@ -463,6 +497,8 @@ input[type="checkbox"]:checked + label::after {
     -1 * (var(--checkbox-total-width-precalc)) + var(--checkmark-left)
   );
   background: svg-load("./icon/checkmark.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 input[type="checkbox"][disabled] + label::before {
@@ -471,6 +507,8 @@ input[type="checkbox"][disabled] + label::before {
 
 input[type="checkbox"][disabled]:checked + label::after {
   background: svg-load("./icon/checkmark-disabled.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 input[type="text"],
@@ -482,7 +520,7 @@ input[type="number"],
 input[type="search"],
 select,
 textarea {
-  padding: 3px 4px;
+  padding: calc(var(--px) * 3) calc(var(--px) * 4);
   border: none;
   box-shadow: var(--border-field);
   background-color: var(--button-highlight);
@@ -500,11 +538,11 @@ input[type="url"],
 input[type="tel"],
 input[type="search"],
 select {
-  height: 21px;
+  height: calc(var(--px) * 21);
 }
 input[type="number"] {
   /* need this 1 pixel to fit the spinner controls in box */
-  height: 22px;
+  height: calc(var(--px) * 22);
 }
 /* clears the ‘X’ from Internet Explorer */
 input[type=search]::-ms-clear { display: none; width : 0; height: 0; }
@@ -549,10 +587,12 @@ select {
   -webkit-appearance: none;
   -moz-appearance: none;
   position: relative;
-  padding-right: 32px;
+  padding-right: calc(var(--px) * 22);
   background-image: svg-load("./icon/button-down.svg");
-  background-position: top 2px right 2px;
+  background-position: center right calc(var(--px) * 2);
   background-repeat: no-repeat;
+  /* background-size: auto 95%; */
+  background-size: auto calc(100% - var(--border-width) * 2);
   border-radius: 0;
 }
 
@@ -580,65 +620,73 @@ input[type="range"]:focus {
 
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  height: 21px;
-  width: 11px;
+  height: calc(var(--px) * 21);
+  width: calc(var(--px) * 11);
   background: svg-load("./icon/indicator-horizontal.svg");
-  transform: translateY(-8px);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transform: translateY(calc(var(--px) * -8));
   box-shadow: none;
   border: none;
 }
 
 input[type="range"].has-box-indicator::-webkit-slider-thumb {
   background: svg-load("./icon/indicator-rectangle-horizontal.svg");
-  transform: translateY(-10px);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transform: translateY(calc(var(--px) * -10));
 }
 
 input[type="range"]::-moz-range-thumb {
-  height: 21px;
-  width: 11px;
+  height: calc(var(--px) * 21);
+  width: calc(var(--px) * 11);
   border: 0;
   border-radius: 0;
   background: svg-load("./icon/indicator-horizontal.svg");
-  transform: translateY(2px);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transform: translateY(calc(var(--px) * 2));
 }
 
 input[type="range"].has-box-indicator::-moz-range-thumb {
   background: svg-load("./icon/indicator-rectangle-horizontal.svg");
-  transform: translateY(0px);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transform: translateY(0);
 }
 
 input[type="range"]::-webkit-slider-runnable-track {
   width: 100%;
-  height: 2px;
+  height: calc(var(--px) * 2);
   box-sizing: border-box;
   background: black;
-  border-right: 1px solid grey;
-  border-bottom: 1px solid grey;
-  box-shadow: 1px 0 0 white, 1px 1px 0 white, 0 1px 0 white, -1px 0 0 darkgrey,
-    -1px -1px 0 darkgrey, 0 -1px 0 darkgrey, -1px 1px 0 white, 1px -1px darkgrey;
+  border-right: var(--px) solid grey;
+  border-bottom: var(--px) solid grey;
+  box-shadow: var(--px) 0 0 white, var(--px) var(--px) 0 white, 0 var(--px) 0 white, calc(-1 * var(--px)) 0 0 darkgrey,
+    calc(-1 * var(--px)) calc(-1 * var(--px)) 0 darkgrey, 0 calc(-1 * var(--px)) 0 darkgrey, calc(-1 * var(--px)) var(--px) 0 white, var(--px) calc(-1 * var(--px)) darkgrey;
 }
 
 input[type="range"]::-moz-range-track {
   width: 100%;
-  height: 2px;
+  height: calc(var(--px) * 2);
   box-sizing: border-box;
   background: black;
-  border-right: 1px solid grey;
-  border-bottom: 1px solid grey;
-  box-shadow: 1px 0 0 white, 1px 1px 0 white, 0 1px 0 white, -1px 0 0 darkgrey,
-    -1px -1px 0 darkgrey, 0 -1px 0 darkgrey, -1px 1px 0 white, 1px -1px darkgrey;
+  border-right: var(--px) solid grey;
+  border-bottom: var(--px) solid grey;
+  box-shadow: var(--px) 0 0 white, var(--px) var(--px) 0 white, 0 var(--px) 0 white, calc(-1 * var(--px)) 0 0 darkgrey,
+    calc(-1 * var(--px)) calc(-1 * var(--px)) 0 darkgrey, 0 calc(-1 * var(--px)) 0 darkgrey, calc(-1 * var(--px)) var(--px) 0 white, var(--px) calc(-1 * var(--px)) darkgrey;
 }
 
 .is-vertical {
   display: inline-block;
-  width: 4px;
-  height: 150px;
+  width: calc(var(--px) * 4);
+  height: calc(var(--px) * 150);
   transform: translateY(50%);
 }
 
 .is-vertical > input[type="range"] {
-  width: 150px;
-  height: 4px;
+  width: calc(var(--px) * 150);
+  height: calc(var(--px) * 4);
   margin: 0 calc(var(--grouped-element-spacing) + var(--range-spacing)) 0
     var(--range-spacing);
   transform-origin: left;
@@ -646,35 +694,35 @@ input[type="range"]::-moz-range-track {
 }
 
 .is-vertical > input[type="range"]::-webkit-slider-runnable-track {
-  border-left: 1px solid grey;
+  border-left: var(--px) solid grey;
   border-right: 0;
-  border-bottom: 1px solid grey;
-  box-shadow: -1px 0 0 white, -1px 1px 0 white, 0 1px 0 white, 1px 0 0 darkgrey,
-    1px -1px 0 darkgrey, 0 -1px 0 darkgrey, 1px 1px 0 white, -1px -1px darkgrey;
+  border-bottom: var(--px) solid grey;
+  box-shadow: calc(-1 * var(--px)) 0 0 white, calc(-1 * var(--px)) var(--px) 0 white, 0 var(--px) 0 white, var(--px) 0 0 darkgrey,
+    var(--px) calc(-1 * var(--px)) 0 darkgrey, 0 calc(-1 * var(--px)) 0 darkgrey, var(--px) var(--px) 0 white, calc(-1 * var(--px)) calc(-1 * var(--px)) darkgrey;
 }
 
 .is-vertical > input[type="range"]::-moz-range-track {
-  border-left: 1px solid grey;
+  border-left: var(--px) solid grey;
   border-right: 0;
-  border-bottom: 1px solid grey;
-  box-shadow: -1px 0 0 white, -1px 1px 0 white, 0 1px 0 white, 1px 0 0 darkgrey,
-    1px -1px 0 darkgrey, 0 -1px 0 darkgrey, 1px 1px 0 white, -1px -1px darkgrey;
+  border-bottom: var(--px) solid grey;
+  box-shadow: calc(-1 * var(--px)) 0 0 white, calc(-1 * var(--px)) var(--px) 0 white, 0 var(--px) 0 white, var(--px) 0 0 darkgrey,
+    var(--px) calc(-1 * var(--px)) 0 darkgrey, 0 calc(-1 * var(--px)) 0 darkgrey, var(--px) var(--px) 0 white, calc(-1 * var(--px)) calc(-1 * var(--px)) darkgrey;
 }
 
 .is-vertical > input[type="range"]::-webkit-slider-thumb {
-  transform: translateY(-8px) scaleX(-1);
+  transform: translateY(calc(var(--px) * -8)) scaleX(-1);
 }
 
 .is-vertical > input[type="range"].has-box-indicator::-webkit-slider-thumb {
-  transform: translateY(-10px) scaleX(-1);
+  transform: translateY(calc(var(--px) * -10)) scaleX(-1);
 }
 
 .is-vertical > input[type="range"]::-moz-range-thumb {
-  transform: translateY(2px) scaleX(-1);
+  transform: translateY(calc(var(--px) * 2)) scaleX(-1);
 }
 
 .is-vertical > input[type="range"].has-box-indicator::-moz-range-thumb {
-  transform: translateY(0px) scaleX(-1);
+  transform: translateY(0) scaleX(-1);
 }
 
 select:focus {
@@ -695,14 +743,14 @@ a {
 }
 
 a:focus {
-  outline: 1px dotted var(--link-blue);
+  outline: var(--px) dotted var(--link-blue);
 }
 
 ul.tree-view {
   display: block;
   background: var(--button-highlight);
   box-shadow: var(--border-field);
-  padding: 6px;
+  padding: calc(var(--px) * 6);
   margin: 0;
 }
 
@@ -722,14 +770,14 @@ ul.tree-view a:focus {
 
 ul.tree-view ul,
 ul.tree-view li {
-  margin-top: 3px;
+  margin-top: calc(var(--px) * 3);
 }
 
 ul.tree-view ul {
-  margin-left: 16px;
-  padding-left: 16px;
+  margin-left: calc(var(--px) * 16);
+  padding-left: calc(var(--px) * 16);
   /* Goes down too far */
-  border-left: 1px dotted #808080;
+  border-left: var(--px) dotted #808080;
 }
 
 ul.tree-view ul > li {
@@ -739,10 +787,10 @@ ul.tree-view ul > li::before {
   content: "";
   display: block;
   position: absolute;
-  left: -16px;
-  top: 6px;
-  width: 12px;
-  border-bottom: 1px dotted #808080;
+  left: calc(var(--px) * -16);
+  top: calc(var(--px) * 6);
+  width: calc(var(--px) * 12);
+  border-bottom: var(--px) dotted #808080;
 }
 
 /* Cover the bottom of the left dotted border */
@@ -750,10 +798,10 @@ ul.tree-view ul > li:last-child::after {
   content: "";
   display: block;
   position: absolute;
-  left: -20px;
-  top: 7px;
-  bottom: 0px;
-  width: 8px;
+  left: calc(var(--px) * -20);
+  top: calc(var(--px) * 7);
+  bottom: 0;
+  width: calc(var(--px) * 8);
   background: var(--button-highlight);
 }
 
@@ -766,7 +814,7 @@ ul.tree-view details[open] summary {
 }
 
 ul.tree-view ul details > summary:before {
-  margin-left: -22px;
+  margin-left: calc(var(--px) * -22);
   position: relative;
   z-index: 1;
 }
@@ -776,12 +824,12 @@ ul.tree-view details > summary:before {
   display: block;
   float: left;
   content: "+";
-  border: 1px solid #808080;
-  width: 8px;
-  height: 9px;
-  line-height: 8px;
-  margin-right: 5px;
-  padding-left: 1px;
+  border: var(--px) solid #808080;
+  width: calc(var(--px) * 8);
+  height: calc(var(--px) * 9);
+  line-height: calc(var(--px) * 8);
+  margin-right: calc(var(--px) * 5);
+  padding-left: var(--px);
   background-color: #fff;
 }
 
@@ -798,7 +846,7 @@ pre {
   display: block;
   background: var(--button-highlight);
   box-shadow: var(--border-field);
-  padding: 12px 8px;
+  padding: calc(var(--px) * 12) calc(var(--px) * 8);
   margin: 0;
 }
 
@@ -808,14 +856,14 @@ code * {
 }
 
 summary:focus {
-  outline: 1px dotted #000000;
+  outline: var(--px) dotted #000000;
 }
 
 ::-webkit-scrollbar {
-  width: 16px;
+  width: calc(var(--px) * 16);
 }
 ::-webkit-scrollbar:horizontal {
-  height: 17px;
+  height: calc(var(--px) * 17);
 }
 
 ::-webkit-scrollbar-corner {
@@ -839,20 +887,28 @@ summary:focus {
 }
 
 ::-webkit-scrollbar-button:vertical:start {
-  height: 17px;
+  height: calc(var(--px) * 17);
   background-image: svg-load("./icon/button-up.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 ::-webkit-scrollbar-button:vertical:end {
-  height: 17px;
+  height: calc(var(--px) * 17);
   background-image: svg-load("./icon/button-down.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 ::-webkit-scrollbar-button:horizontal:start {
-  width: 16px;
+  width: calc(var(--px) * 16);
   background-image: svg-load("./icon/button-left.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 ::-webkit-scrollbar-button:horizontal:end {
-  width: 16px;
+  width: calc(var(--px) * 16);
   background-image: svg-load("./icon/button-right.svg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 
 .window[role=tabpanel] {
@@ -862,40 +918,40 @@ summary:focus {
 
 menu[role=tablist] {
   position: relative;
-  margin: 0 0 -2px 0;
+  margin: 0 0 calc(var(--px) * -2 * var(--scale)) 0;
   text-indent: 0;
   list-style-type: none;
   display: flex;
-  padding-left: 3px;
+  padding-left: calc(var(--px) * 3);
 }
 
 menu[role=tablist] > li {
-  border-top-left-radius: 3px;
-  border-top-right-radius: 3px;
+  border-top-left-radius: calc(var(--px) * 3);
+  border-top-right-radius: calc(var(--px) * 3);
   box-shadow: var(--border-tab);
   z-index: 1;
 }
 
 menu[role=tablist] > li[aria-selected=true] {
-  padding-bottom: 2px;
-  margin-top: -2px;
+  padding-bottom: calc(var(--px) * 2);
+  margin-top: calc(var(--px) * -2);
   background-color: var(--surface);
   position: relative;
   z-index: 8;
-  margin-left: -3px;
+  margin-left: calc(var(--px) * -3);
 }
 
 menu[role=tablist] > li > a {
   display: block;
   color: #222;
-  margin: 6px;
+  margin: calc(var(--px) * 6);
   text-decoration: none;
 }
 menu[role=tablist] > li[aria-selected=true] > a:focus {
   outline: none;
 }
 menu[role=tablist] > li > a:focus {
-  outline: 1px dotted #222;
+  outline: var(--px) dotted #222;
 }
 
 menu[role=tablist].multirows > li {
@@ -904,7 +960,7 @@ menu[role=tablist].multirows > li {
 }
 .sunken-panel {
   box-sizing: border-box;
-  border: 2px groove transparent;
+  border: calc(var(--px) * 2) groove transparent;
   border-image: svg-load("./icon/sunken-panel-border.svg") 2;
   overflow: auto;
   background-color: #fff;
@@ -921,7 +977,7 @@ table {
 table > thead > tr > * {
   position: sticky;
   top: 0;
-  height: 17px;
+  height: calc(var(--px) * 17);
   box-shadow: var(--border-raised-outer), var(--border-raised-inner);
   background: var(--surface);
   box-sizing: border-box;
@@ -940,14 +996,14 @@ table > tbody > tr.highlighted {
 
 table > tbody > tr > * {
   padding: 0 var(--grouped-element-spacing);
-  height: 14px;
+  height: calc(var(--px) * 14);
 }
 
 .progress-indicator {
-	height: 32px;
+	height: calc(var(--px) * 32);
 	position: relative;
   box-shadow: var(--border-sunken-inner);
-  padding: 4px 4px;
+  padding: calc(var(--px) * 4) calc(var(--px) * 4);
   border: none;
   box-sizing: border-box;
   -webkit-appearance: none;
@@ -968,27 +1024,27 @@ table > tbody > tr > * {
   background-color: transparent; /* resets the background color which is set to blue in the non-segmented selector */
   background-image: linear-gradient(
     90deg,
-    var(--dialog-blue) 0 16px,
-    transparent 0 2px
+    var(--dialog-blue) 0 calc(var(--px) * 16),
+    transparent 0 calc(var(--px) * 2)
   );
   background-repeat: repeat;
-  background-size: 18px 100%;
+  background-size: calc(var(--px) * 18) 100%;
 }
 
 .field-border {
   background: var(--button-highlight);
   box-shadow: var(--border-field);
-  padding: 2px;
+  padding: calc(var(--px) * 2);
 }
 
 .field-border-disabled {
   background: var(--surface);
   box-shadow: var(--border-field);
-  padding: 2px;
+  padding: calc(var(--px) * 2);
 }
 
 .status-field-border {
   background: var(--surface);
   box-shadow: var(--border-status-field);
-  padding: 1px;
+  padding: var(--px);
 }
